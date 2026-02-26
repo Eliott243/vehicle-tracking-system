@@ -43,12 +43,14 @@ namespace VehicleTrackingSystem.Security.Handlers
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = signinKey,
                     ValidateIssuer = false,
-                    ValidateAudience = false
+                    ValidateAudience = false,
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.Zero
                 };
                 var user = tokenHandler.ValidateToken(token, validationParameters, out SecurityToken validatedToken).Identity.Name;
                 return user;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return string.Empty;
             }

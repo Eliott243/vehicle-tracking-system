@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Threading;
+using System;
 using AutoMapper;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
@@ -47,6 +48,7 @@ namespace VehicleTrackingSystem.Api
             if (env.IsDevelopment()) app.UseDeveloperExceptionPage();            
             else app.UseHsts();
             app.UseHttpsRedirection();
+            app.UseAuthentication();
             app.UseMvc();
         }
         private static void AutoMapperConfigurations(IServiceCollection services)
@@ -87,7 +89,9 @@ namespace VehicleTrackingSystem.Api
                     ValidateIssuerSigningKey = true,
                     IssuerSigningKey = new SymmetricSecurityKey(key),
                     ValidateIssuer = false,
-                    ValidateAudience = false
+                    ValidateAudience = false,
+                    ValidateLifetime = true,
+                    ClockSkew = TimeSpan.Zero
                 };
             });
             IdentityModelEventSource.ShowPII = true;

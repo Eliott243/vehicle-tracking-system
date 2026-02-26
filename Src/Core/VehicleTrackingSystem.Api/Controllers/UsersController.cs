@@ -28,10 +28,12 @@ namespace VehicleTrackingSystem.Api.Controllers
         [Consumes(ServiceConsumesType.Json)]
         public IActionResult DoLogin([FromBody]UserViewModel model)
         {
+            if (model == null || string.IsNullOrWhiteSpace(model.UserName) || string.IsNullOrWhiteSpace(model.Password))
+                return BadRequest(_errorMapper.MapToError(ServerResponse.BadRequest, "Username and password are required."));
+
             _logger.LogInformation("Do Login with User : " + model.UserId + " " + model.UserName);
             var user = _userManagement.Authenticate(model.UserName, model.Password);
-            if (user == null) return Ok(user);
-            return Ok(user);
+            return user.RespCode == 200 ? Ok(user) : StatusCode(user.RespCode, user);
         }
 
         [HttpPost]
